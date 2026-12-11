@@ -1,6 +1,6 @@
 # Super Bowl Squares Predictor
 
-A projects that models how valuable each square in a Super Bowl Squares grid really is, using 20+ years of NFL scoring data. Working towards building a predictive, matchup-specifc model. 
+A projects that models how valuable each square in a Super Bowl Squares grid really is, using 20+ years of NFL scoring data. Working towards building a predictive, matchup-specific model. 
 
 ## What is Super Bowl Squares? 
 
