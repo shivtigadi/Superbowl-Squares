@@ -34,6 +34,8 @@ The digits are random, so no single square can be guaranteed to win. But that do
 
 ### The two teams' digits are not independent
 
+![Comparing observed vs. independence](figures/independence_grid.png)
+
 Comparing the observed 10x10 grid of (home digit, away digit) pairs to what independence would predict (the product of the single-digit frequencies) shows structure: 
 
 - Pairs whose digits differ by **3 or 7** occur more often than independence predicts, which fits the fact that margins of 3 and 7 are common in the NFL. 
