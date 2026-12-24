@@ -81,8 +81,11 @@ Then open `squares.ipynb` in VS Code or Jupyter and select the `.venv` kernel.
  
 ```
 .
-├── squares.ipynb        # analysis notebook
-├── figures/             # saved charts
+├── final_digit_eda.ipynb           # EDA using frequency, grid, independence plots
+├── margins_and_multipliers.ipynb   # margin of victory, digit-difference analysis
+├── quarter_checkpoints.ipynb       # play_by_play + Q1/halftime/Q3/Final grids
+├── squares_utilities.ipynb         # holds reusable utility functions
+├── figures/                        # saved charts
 ├── requirements.txt
 └── README.md
 ```
