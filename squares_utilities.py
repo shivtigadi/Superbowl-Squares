@@ -4,6 +4,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import nflreadpy as nfl
 
+
 def load_games(first=2005, last=2026):
     """Load schedules, drop DNPs, add last-digit columns."""
     

@@ -44,13 +44,33 @@ Comparing the observed 10x10 grid of (home digit, away digit) pairs to what inde
 
 This suggests that a square's value depends on how two digits relate to each other, not just on each digit's individual frequency.
 
+### Scoring margins link home and away teams' digits
+
+The last digit of the point differential is the same as the difference between the last two digits (mod 10), so the margin of victory directly affects which squares hit together. 
+
+![Margin of victory](figures/margin_of_victory_props.png)
+
+- A margin of **3** is the most common point differential at 14.6% of games, followed by **7** at 8.8%. Together, these two digits cover about 23% of all games. 
+- The next most common margins are built from combinations of 3s and 7s: 6, 10, 14, 17, and so forth.
+
+Comparing the observed frequency of each digit difference (home - away mod 10) to expected independence prediction for each class of difference: 
+
+![Pooled Class Multipliers](figures/pooled_multipliers.png)
+
+- Pairs whose digits differ by **3 or 7** occur about **38% more often** than independence predicts with a multiplier of 1.38
+- Pairs with the **same digit** occur about 30% less often (multiplier: 0.70), and pairs differing by 1 or 9 about 26% less often (multiplier: 0.74)
+- Classes {2, 8} and {4, 6} are close to 1, within the range of sampling noise, given the number of games. 
+
+Independence uses each digit's frequency but ignores the relationship between the two scores, so it misses this structure. A Super Bowl square's value depends on its two digits' individual frequencies **and** on whether or not they differ by 3 or 7. 
+
 ## Roadmap
 
 - [x] Environment setup and data loading
 - [x] Pooled last-digit frequencies
 - [x] 10x10 final-score grid and heatmap
 - [x] Independence comparison (observed vs. expected) 
-- [ ] Margin-of-victory analysis to explain the digit-difference pattern
+- [x] Margin-of-victory analysis to explain the digit-difference pattern
+- [ ] Held-out comparison of uniform, independence, and independence-with-multipliers models
 - [ ] Symmetrized baseline grid
 - [ ] Grids for Q1, halftime, and Q3 from play-by-play data
 - [ ] Feature engineering: betting-line features, implied points, favorite/underdog, weather, team form
