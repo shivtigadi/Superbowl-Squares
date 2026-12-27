@@ -75,3 +75,14 @@ def plot_ratio_grid(grid, expected, title, ax=None, clip=None):
 
     return ax
 
+D = (np.arange(10)[:, None] - np.arange(10)[None, :]) % 10
+CLS = np.minimum(D, 10 - D)
+def fit_multipliers(grid, expected):
+    """Calculates 6 digit-difference class multipliers: observed mass / expected mass in each class"""
+    m = np.zeros(6)
+    for c in range(6):
+        mask = (CLS == c)
+        obs_mass = grid.values[mask].sum()
+        exp_mass = expected.values[mask].sum()
+        m[c] = obs_mass / exp_mass
+    return m

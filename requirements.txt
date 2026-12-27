@@ -44,6 +44,7 @@ python-dateutil==4.0.0
 python-dotenv==1.2.4
 pyzmq==27.2.0
 requests==2.34.2
+scipy==1.18.1
 seaborn==0.13.2
 stack-data==0.6.3
 tornado==6.6

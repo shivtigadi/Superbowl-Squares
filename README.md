@@ -63,6 +63,26 @@ Comparing the observed frequency of each digit difference (home - away mod 10) t
 
 Independence uses each digit's frequency but ignores the relationship between the two scores, so it misses this structure. A Super Bowl square's value depends on its two digits' individual frequencies **and** on whether or not they differ by 3 or 7. 
 
+### Modeling the dependence is worth it, multiplier model does better than a full grid
+
+| Model | Test log loss |
+|---|---|
+| Uniform | 4.6052 |
+| Independence | 4.4556 |
+| Raw Grid | 4.4426 |
+| Multiplier | 4.4279 |
+
+The multiplier model has the lowest mean log loss, beating all the other models, so the dependence structure adds a smaller refinement on top. 
+
+| Multiplier vs. | Mean gain | 95% bootstrap CI | t | p |
+|---|---|---|---|---|
+| Independence | 0.0277 | [0.0167, 0.0386] | 5.0 | 6.4e-7 |
+| Raw grid | 0.0147 | [0.0059, 0.0235] | 3.3 | 0.0012 |
+
+Both intervals include zero, and we have very small p-values, both less than a significance level of 0.05, proving that there is strong evidence to conclude that there the mean gain is statistically significant between the multiplier model and the independence and raw grid models respectively. 
+
+We can see a small improvement by modeling dependence, but it is real and gives us a stronger model to work off of. 
+
 ## Roadmap
 
 - [x] Environment setup and data loading
@@ -70,7 +90,7 @@ Independence uses each digit's frequency but ignores the relationship between th
 - [x] 10x10 final-score grid and heatmap
 - [x] Independence comparison (observed vs. expected) 
 - [x] Margin-of-victory analysis to explain the digit-difference pattern
-- [ ] Held-out comparison of uniform, independence, and independence-with-multipliers models
+- [x] Held-out comparison of uniform, independence, and independence-with-multipliers models
 - [ ] Symmetrized baseline grid
 - [ ] Grids for Q1, halftime, and Q3 from play-by-play data
 - [ ] Feature engineering: betting-line features, implied points, favorite/underdog, weather, team form
@@ -101,11 +121,12 @@ Then open `squares.ipynb` in VS Code or Jupyter and select the `.venv` kernel.
  
 ```
 .
-├── final_digit_eda.ipynb           # EDA using frequency, grid, independence plots
-├── margins_and_multipliers.ipynb   # margin of victory, digit-difference analysis
-├── quarter_checkpoints.ipynb       # play_by_play + Q1/halftime/Q3/Final grids
-├── squares_utilities.ipynb         # holds reusable utility functions
-├── figures/                        # saved charts
+├── 01_final_digit_eda.ipynb           # EDA using frequency, grid, independence plots
+├── 02_margins_and_multipliers.ipynb   # margin of victory, digit-difference analysis
+├── 03_model_comparison.ipynb          # Comparing the  
+├── quarter_checkpoints.ipynb          # play_by_play + Q1/halftime/Q3/Final grids
+├── squares_utilities.ipynb            # holds reusable utility functions
+├── figures/                           # saved charts
 ├── requirements.txt
 └── README.md
 ```
